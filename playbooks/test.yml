@@ -1,0 +1,10 @@
+---
+- name: Test Ansible Setup
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  tasks:
+    - name: Ping localhost
+      ansible.builtin.ping:
+

@@ -1,0 +1,17 @@
+iam_users:
+  - username: balachandar.sundramoorthy@ruckusnetworks.com
+    role: read-only
+  - username: Chi-Huang.Lu@ruckusnetworks.com
+    role: read-only
+  - username: dean.tsao@ruckusnetworks.com
+    role: read-only
+  - username: kenny.huang@ruckusnetworks.com
+    role: read-only
+  - username: Po-Tsun.Lung@ruckusnetworks.com
+    role: read-only
+  - username: mark.lin@ruckusnetworks.com
+    role: read-only
+  - username: Yi-Kai.Tseng@ruckusnetworks.com
+    role: read-only
+  - username: charles.wu@ruckusnetworks.com
+    role: full-access

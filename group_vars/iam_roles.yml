@@ -1,0 +1,7 @@
+iam_roles:
+  read-only:
+    - VSZ_User_Password_AccessKey
+    - CLOUDSEE-readonlyVSZAccess
+  full-access:
+    - RuckusVSZFullAccess
+    - VSZ_User_Password_AccessKey

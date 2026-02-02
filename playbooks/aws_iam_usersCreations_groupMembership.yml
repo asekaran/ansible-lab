@@ -1,0 +1,35 @@
+- name: Create IAM user and assign groups
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  vars:
+    aws_profile: default
+    aws_region: us-east-1
+
+  vars_files:
+    - ../group_vars/iam_roles.yml
+    - ../group_vars/iam_users.yml
+
+  tasks:
+    - name: Create a user
+      amazon.aws.iam_user:
+        name: "{{ item.username }}"
+        password_reset_required: true
+        state: present
+      loop: "{{ iam_users }}"
+    
+    - name: Build user-group list
+      set_fact:
+        user_groups: "{{ user_groups | default([]) + [ {'user': item.username, 'groups': iam_roles[item.role]} ] }}"
+      loop: "{{ iam_users }}"
+
+    - name: Add users to groups
+      amazon.aws.iam_group:
+        name: "{{ item.1 }}"
+        users:
+          - "{{ item.0.user }}"
+        state: present
+        profile: "{{ aws_profile }}"
+        region: "{{ aws_region }}"
+      loop: "{{ user_groups | subelements('groups') }}"
