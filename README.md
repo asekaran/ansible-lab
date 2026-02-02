@@ -21,13 +21,12 @@ It supports role-based access control by mapping users to predefined IAM groups.
 ## 📁 Project Structure
 
 ansible-project/
-├── playbooks/
-│ └── users.yml
-├── global_vars/
-│ ├── iam_users.yml
-│ └── iam_roles.yml
-└── README.md
-
+  playbooks/
+    users.yml
+  global_vars/
+    iam_users.yml
+    iam_roles.yml
+  README.md
 
 ---
 
